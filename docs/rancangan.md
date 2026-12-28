@@ -9,7 +9,7 @@
 ## Tahap
 1. Proyek dan pembersih data.
 2. Patokan dan cara uji berdasarkan waktu.
-3. Fitur: harga sebelumnya, Mataram, musim, kalender hari besar, hujan, kurs. Hanya data yang tersedia pada hari prediksi.
+3. Fitur: harga sebelumnya, Mataram, cabai merah dan bawang merah, musim, kalender hari besar, hujan, kurs. Hanya data yang tersedia pada hari prediksi.
 4. Ridge dan gradient boosting scikit-learn; fitur ditambah per kelompok.
 5. Notebook, grafik, README. Tanpa aplikasi web.
 
