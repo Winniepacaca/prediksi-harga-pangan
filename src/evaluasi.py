@@ -1,4 +1,5 @@
 """Uji berdasarkan waktu: latih di masa lalu, uji di masa berikutnya, lalu geser maju."""
+import numpy as np
 import pandas as pd
 
 AWAL_VALIDASI = pd.Timestamp("2024-01-01")
@@ -48,3 +49,17 @@ def ringkas(hasil, patokan="tetap"):
     per_lipatan = hasil.groupby(["lipatan", "model"])["meleset"].mean().unstack()
     tabel["menang_triwulan"] = per_lipatan.lt(per_lipatan[patokan], axis=0).sum()
     return tabel.sort_values("MAE")
+
+
+def rentang_selisih(hasil, model, patokan="tetap", blok=20, ulang=2000, benih=0):
+    """Rentang 95% untuk MAE patokan dikurangi MAE model (positif = model lebih baik).
+
+    Hari berdekatan saling mirip, jadi yang diambil ulang adalah blok 20 hari data,
+    bukan hari satuan. Mengambil hari satuan membuat rentang terlihat terlalu yakin.
+    """
+    meleset = hasil.set_index("model", append=True)["meleset"].unstack()
+    d = (meleset[patokan] - meleset[model]).to_numpy()
+    acak = np.random.default_rng(benih)
+    awal = acak.integers(0, len(d) - blok + 1, (ulang, int(np.ceil(len(d) / blok))))
+    contoh = d[(awal[:, :, None] + np.arange(blok)).reshape(ulang, -1)[:, :len(d)]]
+    return tuple(np.percentile(contoh.mean(axis=1), [2.5, 97.5]))

@@ -1,7 +1,7 @@
 # Prediksi harga cabai rawit di Lombok Timur
 
 Memprediksi harga cabai rawit (Rp/kg) pada **hari data ke-7** berikutnya.
-Status: data, cara uji, dan fitur siap. Model belum dibuat.
+Status: model sudah dibandingkan pada 2024–2025. Uji akhir 2026 belum dijalankan.
 
 ## Patokan yang harus dikalahkan
 
@@ -27,6 +27,23 @@ Ada 29 fitur dalam 7 kelompok: harga sebelumnya, Mataram, komoditas lain, musim,
 - Pada data sebelum 2024, sinyal terkuat datang dari Mataram (korelasi peringkat 0,36, searah di keempat tahun). Hujan tidak konsisten antar tahun.
 - Batasan: data cuaca adalah versi arsip. Nilai yang tersedia pada hari itu bisa sedikit berbeda.
 
+## Hasil sementara (validasi 2024–2025)
+
+| Tebakan | MAE | Dibanding patokan |
+|---|---|---|
+| Harga tetap sama (patokan) | Rp6.832 | |
+| Ridge, harga saja | Rp6.897 | 0,9% lebih buruk |
+| **Ridge, harga + Mataram (dipilih)** | **Rp5.981** | **12,5% lebih baik** |
+| Ridge, ditambah musim | Rp5.953 | 12,9% lebih baik |
+| Gradient boosting terbaik (semua fitur) | Rp6.032 | 11,7% lebih baik |
+
+- Rentang 95% keunggulan model terpilih: Rp278 sampai Rp1.539 per kg. Menang di 7 dari 8 triwulan.
+- Tambahan musim hanya berbeda Rp28 dan masih dalam batas kebetulan, jadi dipilih model yang lebih sederhana.
+- Bila harga Mataram baru tersedia sehari kemudian, keunggulannya turun menjadi 8,3%.
+- Model terlalu hati-hati: saat harga naik lebih dari 20%, median kenaikan sebenarnya 34% tetapi tebakannya 7%.
+- Saat harga hampir tetap, patokan lebih baik (Rp322 dibanding Rp1.986).
+- Ada 14 kombinasi model dan fitur yang dicoba pada masa yang sama, jadi angka ini mungkin sedikit terlalu bagus. Uji akhir 2026 yang menentukan.
+
 ## Menjalankan
 
 ```bash
@@ -36,6 +53,8 @@ python3.12 -m venv .venv
 .venv/bin/python src/hitung_patokan.py
 .venv/bin/python src/fitur.py
 .venv/bin/python src/periksa_sinyal.py
+.venv/bin/python src/bandingkan_model.py
+.venv/bin/python src/periksa_kesalahan.py
 .venv/bin/pytest
 ```
 
