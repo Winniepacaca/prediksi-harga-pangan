@@ -145,7 +145,7 @@ python3.12 -m venv .venv
 .venv/bin/pytest                          # 22 tes
 ```
 
-Uji akhir (`src/uji_akhir.py`) sudah dijalankan satu kali. Hasilnya tidak boleh dipakai untuk memilih model; perubahan berikutnya perlu diuji dengan data 2027.
+Uji akhir (`src/uji_akhir.py`) sudah dijalankan satu kali. `src/grafik.py` membaca hasilnya, jadi di komputer baru skrip itu perlu dijalankan dulu. Hasilnya tidak boleh dipakai untuk memilih model; perubahan berikutnya perlu diuji dengan data 2027.
 
 ## Sumber dan data
 
