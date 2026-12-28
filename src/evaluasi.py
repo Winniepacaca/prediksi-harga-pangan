@@ -4,20 +4,31 @@ import pandas as pd
 
 AWAL_VALIDASI = pd.Timestamp("2024-01-01")
 AWAL_UJI = pd.Timestamp("2026-01-01")
+AKHIR_UJI = pd.Timestamp("2027-01-01")
 
 
-def lipatan_validasi(data):
-    """Delapan triwulan 2024-2025, masing-masing dengan data latih sebelum triwulan itu.
+def lipatan(data, awal_masa, akhir_masa):
+    """Satu triwulan uji per lipatan, dengan data latih sebelum triwulan itu.
 
     Baris latih dipakai hanya bila harga targetnya sudah terjadi SEBELUM masa uji.
-    Baris uji yang targetnya jatuh di 2026 dibuang agar uji akhir tetap tersimpan.
+    Baris uji yang targetnya jatuh di luar masa ini (atau belum terjadi) dibuang.
     """
-    awal = pd.date_range(AWAL_VALIDASI, AWAL_UJI, freq="QS")
+    awal = pd.date_range(awal_masa, akhir_masa, freq="QS")
     for mulai, selesai in zip(awal[:-1], awal[1:]):
         latih = data[data["tanggal_target"] < mulai]
         uji = data[(data.index >= mulai) & (data.index < selesai)
-                   & (data["tanggal_target"] < AWAL_UJI)]
+                   & (data["tanggal_target"] < akhir_masa)]
         yield f"{mulai.year}-T{mulai.quarter}", latih, uji
+
+
+def lipatan_validasi(data):
+    """Delapan triwulan 2024-2025. Tahun 2026 tidak tersentuh."""
+    return lipatan(data, AWAL_VALIDASI, AWAL_UJI)
+
+
+def lipatan_uji_akhir(data):
+    """Empat triwulan 2026. Hanya untuk satu kali uji model yang sudah dikunci."""
+    return lipatan(data, AWAL_UJI, AKHIR_UJI)
 
 
 def tebak_tetap(latih, uji):
@@ -25,10 +36,10 @@ def tebak_tetap(latih, uji):
     return uji["harga_kini"]
 
 
-def validasi(data, model):
+def validasi(data, model, bagi=lipatan_validasi):
     """`model` = {nama: fungsi(latih, uji) -> prediksi}. Hasil: satu baris per prediksi."""
     semua = []
-    for nama_lipatan, latih, uji in lipatan_validasi(data):
+    for nama_lipatan, latih, uji in bagi(data):
         # Jawaban uji tidak diberikan ke model, supaya tidak bisa terpakai tak sengaja.
         soal = uji.drop(columns=["target", "tanggal_target"])
         for nama, fungsi in model.items():

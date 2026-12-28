@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from evaluasi import AWAL_UJI, lipatan_validasi, ringkas, tebak_tetap, validasi
+from evaluasi import AWAL_UJI, lipatan_uji_akhir, lipatan_validasi, ringkas, tebak_tetap, validasi
 from siapkan_data import TARGET, bersihkan_harga, tambah_target
 
 
@@ -69,3 +69,12 @@ def test_celah_diisi_dari_masa_lalu_saja():
 def test_data_rusak_ditolak(rusak):
     with pytest.raises(ValueError):
         bersihkan_harga(pd.DataFrame(rusak))
+
+
+def test_uji_akhir_hanya_2026_dan_tanpa_kebocoran(data):
+    lipatan = [x for x in lipatan_uji_akhir(data) if len(x[2])]
+    assert [n for n, _, _ in lipatan] == ["2026-T1", "2026-T2"]
+    for _, latih, uji in lipatan:
+        assert uji.index.min() >= AWAL_UJI
+        assert latih["tanggal_target"].max() < uji.index.min()
+        assert uji["target"].notna().all()
