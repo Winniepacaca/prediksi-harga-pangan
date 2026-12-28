@@ -1,7 +1,7 @@
 # Prediksi harga cabai rawit di Lombok Timur
 
 Memprediksi harga cabai rawit (Rp/kg) pada **hari data ke-7** berikutnya.
-Status: model sudah dibandingkan pada 2024–2025. Uji akhir 2026 belum dijalankan.
+Status: uji akhir 2026 selesai. Notebook dan grafik belum dibuat.
 
 ## Patokan yang harus dikalahkan
 
@@ -27,7 +27,21 @@ Ada 29 fitur dalam 7 kelompok: harga sebelumnya, Mataram, komoditas lain, musim,
 - Pada data sebelum 2024, sinyal terkuat datang dari Mataram (korelasi peringkat 0,36, searah di keempat tahun). Hujan tidak konsisten antar tahun.
 - Batasan: data cuaca adalah versi arsip. Nilai yang tersedia pada hari itu bisa sedikit berbeda.
 
-## Hasil sementara (validasi 2024–2025)
+## Hasil uji akhir (2026)
+
+Model dan cara uji dikunci dalam commit `ae94c18` sebelum hasilnya dilihat, lalu dijalankan sekali pada 250 hari data.
+
+| Tebakan | MAE | Median meleset |
+|---|---|---|
+| Harga tetap sama (patokan) | Rp6.432 | Rp5.000 |
+| **Ridge, harga + Mataram** | **Rp5.433** | **Rp3.994** |
+
+- Ridge 15,5% lebih baik dan menang di 3 dari 4 triwulan. Di triwulan 4 ia kalah (Rp3.914 dibanding Rp2.941).
+- Rentang 95% keunggulannya -Rp24 sampai Rp2.297. Satu tahun belum cukup untuk memastikan besarnya keunggulan.
+- Saat harga bergerak lebih dari 5%, arah tebakannya benar 73%.
+- Saat harga hampir tetap, patokan lebih baik (Rp952 dibanding Rp2.553).
+
+## Hasil validasi (2024–2025)
 
 | Tebakan | MAE | Dibanding patokan |
 |---|---|---|
@@ -42,7 +56,7 @@ Ada 29 fitur dalam 7 kelompok: harga sebelumnya, Mataram, komoditas lain, musim,
 - Bila harga Mataram baru tersedia sehari kemudian, keunggulannya turun menjadi 8,3%.
 - Model terlalu hati-hati: saat harga naik lebih dari 20%, median kenaikan sebenarnya 34% tetapi tebakannya 7%.
 - Saat harga hampir tetap, patokan lebih baik (Rp322 dibanding Rp1.986).
-- Ada 14 kombinasi model dan fitur yang dicoba pada masa yang sama, jadi angka ini mungkin sedikit terlalu bagus. Uji akhir 2026 yang menentukan.
+- Ada 14 kombinasi model dan fitur yang dicoba pada masa yang sama, jadi angka ini mungkin sedikit terlalu bagus. Karena itu ada uji akhir 2026.
 
 ## Menjalankan
 
@@ -55,6 +69,7 @@ python3.12 -m venv .venv
 .venv/bin/python src/periksa_sinyal.py
 .venv/bin/python src/bandingkan_model.py
 .venv/bin/python src/periksa_kesalahan.py
+.venv/bin/python src/uji_akhir.py
 .venv/bin/pytest
 ```
 

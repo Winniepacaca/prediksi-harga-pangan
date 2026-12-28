@@ -18,3 +18,4 @@
 - Lompatan harga tidak dihapus: 23 dari 26 lompatan di atas 30% searah dengan Mataram.
 - Data tambahan (daerah lain, sebelum 2020) diputuskan setelah melihat kapan model paling banyak meleset.
 - Model terpilih dari validasi 2024–2025: Ridge dengan fitur harga dan Mataram. Paling sederhana di antara yang hasilnya setara. Uji 2026 hanya dijalankan sekali untuk model ini.
+- Uji akhir 2026 sudah dijalankan (28 Desember 2026): Ridge Rp5.433, patokan Rp6.432. Perubahan model setelah ini perlu data baru dari 2027 untuk ujian yang adil.
