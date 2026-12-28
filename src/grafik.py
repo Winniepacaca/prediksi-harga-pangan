@@ -11,6 +11,7 @@ from siapkan_data import AKAR, OLAHAN, TARGET, baca_harga, tambah_target
 GAMBAR = AKAR / "docs" / "gambar"
 BIRU, ABU, TINTA, REDUP, GARIS = "#257de0", "#b5b5b5", "#191919", "#666666", "#e6e6e6"
 MODEL_TERPILIH = "ridge 2 +mataram"
+SUMBER = "Sumber: PIHPS Nasional, Bank Indonesia (diolah)"
 
 plt.rcParams.update({
     "font.family": "sans-serif", "font.sans-serif": ["Helvetica Neue", "Arial", "DejaVu Sans"],
@@ -31,6 +32,7 @@ def rp(nilai, _=None):
 def judul(ax, utama, sub):
     ax.set_title(utama, loc="left", fontsize=14, fontweight="bold", pad=30)
     ax.text(0, 1.035, sub, transform=ax.transAxes, color=REDUP, fontsize=10.5)
+    ax.figure.supxlabel(SUMBER, x=0.01, ha="left", color=REDUP, fontsize=9)
 
 
 def baca_hasil(nama):

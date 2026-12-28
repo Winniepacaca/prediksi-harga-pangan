@@ -66,9 +66,15 @@ python3.12 -m venv .venv
 
 ## Data
 
-Folder `data/` tidak ikut repo. Isinya `pangan.csv`, `cuaca.csv`, dan `kurs.csv`.
+Folder `data/` tidak ikut repo, jadi skrip di atas memerlukan data yang disiapkan sendiri: `pangan.csv`, `cuaca.csv`, dan `kurs.csv`. Situs PIHPS menulis "Semua Hak Dilindungi" dan tidak mencantumkan lisensi penggunaan ulang, sehingga data mentahnya tidak dibagikan di sini. Repo ini hanya memuat grafik dan hasil analisis.
 
-- Harga: PIHPS Bank Indonesia, hanya hari kerja, 2020–2026.
+| File | Kolom |
+|---|---|
+| `pangan.csv` | `tanggal, wilayah, komoditas, tingkat, harga_rp` |
+| `cuaca.csv` | `tanggal, lokasi, suhu_rata, suhu_maks, suhu_min, hujan_mm, kelembapan, angin_maks_kmh` |
+| `kurs.csv` | `tanggal, mata_uang, rupiah` |
+
+- Harga: [PIHPS Nasional, Bank Indonesia](https://www.bi.go.id/hargapangan), hanya hari kerja, 2020–2026.
 - Cuaca: Open-Meteo, hasil model cuaca dan bukan alat ukur di lokasi.
 - Kurs: Frankfurter (Bank Sentral Eropa).
 - Hari besar: penetapan pemerintah (Setkab, Setneg), dicatat di `src/hari_besar.py`. Awal Ramadan 2027 masih perkiraan.
